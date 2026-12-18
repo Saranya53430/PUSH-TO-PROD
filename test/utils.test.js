@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import { APP_VERSION, getGreeting } from "../site/utils.js";
 
 test("greets the user by name", () => {
-  assert.equal(getGreeting("Asha"), "Hello, Asha! Welcome to DevOps.");
+  assert.equal(getGreeting("Asha"),
+               "Hello, Asha! Welcome to DevOps.");
 });
 
 test("uses a default greeting when the name is empty", () => {
