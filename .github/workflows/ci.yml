@@ -1,0 +1,30 @@
+# CI: test the code and build the Docker image on every push and pull request
+name: CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Run tests
+        run: npm test
+
+  docker-build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build Docker image
+        run: docker build -t push-to-prod .
+      - name: Check the website is served
+        run: |
+          docker run -d -p 8080:80 push-to-prod
+          sleep 3
+          curl --fail http://localhost:8080

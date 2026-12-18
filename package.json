@@ -1,0 +1,15 @@
+{
+  "name": "push-to-prod",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DevOps workshop starter: test, containerize and deploy a small website",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test --test-reporter=spec"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

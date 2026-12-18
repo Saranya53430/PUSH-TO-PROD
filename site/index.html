@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Push to Prod | IEEE YESS 2026</title>
+  <link rel="icon" href="data:,">
+  <!-- Relative paths (no leading /) so the site also works at /PUSH-TO-PROD/ -->
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">IEEE YESS 2026</span>
+    <h1>Push to Prod</h1>
+    <p class="subtitle">Commit – Containerize – Conquer</p>
+    <p class="intro">Welcome! Type your name to get your first DevOps greeting.</p>
+
+    <form id="greet-form" novalidate>
+      <label for="name">Your name</label>
+      <div class="row">
+        <input id="name" name="name" type="text" maxlength="40" placeholder="e.g. Asha" autocomplete="off">
+        <button type="submit">Greet me</button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+
+    <p id="greeting" class="greeting" aria-live="polite"></p>
+
+    <footer>MBCET, Trivandrum · app version <span id="version">…</span></footer>
+  </main>
+</body>
+</html>
